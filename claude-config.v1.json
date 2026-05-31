@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-05-31T00:00:00Z",
+  "_comment": "This is the file you host on a CDN and edit when Anthropic ships a deploy. Every section is optional; anything you omit falls back to the values bundled in the extension build. Ship a near-empty file ({\"schemaVersion\":1}) and the extension behaves exactly as today.",
+
+  "selectors": {
+    "modelSelector": [
+      "[data-testid=\"model-selector-dropdown\"] button",
+      "button[data-testid*=\"model\"]",
+      "button[data-testid*=\"Model\"]",
+      "[data-testid=\"model-selector-dropdown\"]",
+      "header button[aria-haspopup=\"menu\"]",
+      "main button[aria-haspopup=\"menu\"]",
+      "[aria-haspopup=\"listbox\"][role=\"combobox\"]",
+      "button[aria-haspopup=\"menu\"]"
+    ],
+    "extendedThinking": [
+      "button[aria-label*=\"thinking\" i]",
+      "button[aria-label*=\"extended\" i]",
+      "[role=\"switch\"][aria-label*=\"thinking\" i]",
+      "button[data-testid*=\"thinking\"]"
+    ],
+    "userMessage": [
+      "[data-testid=\"user-message\"]",
+      "[class*=\"font-user-message\"]",
+      "div[data-test-render-count] [class*=\"font-user-message\"]",
+      "[data-testid*=\"user\"][data-testid*=\"message\"]"
+    ],
+    "assistantMessage": [
+      "[class*=\"font-claude-response\"]",
+      "[data-testid=\"assistant-message\"]",
+      "[class*=\"font-claude-message\"]",
+      "div[data-test-render-count] [class*=\"font-claude-message\"]",
+      "[data-testid*=\"assistant\"][data-testid*=\"message\"]"
+    ],
+    "composer": [
+      "[data-testid=\"chat-input\"]",
+      "div[contenteditable=\"true\"][role=\"textbox\"]",
+      "div[contenteditable=\"true\"]",
+      "textarea[placeholder*=\"Reply\" i]",
+      "textarea[placeholder*=\"Message\" i]"
+    ],
+    "stopButton": [
+      "button[aria-label*=\"Stop\" i]",
+      "button[aria-label*=\"stop response\" i]",
+      "button[aria-label*=\"停止\" i]",
+      "button[aria-label*=\"中止\" i]",
+      "button[aria-label*=\"暂停\" i]",
+      "button[aria-label*=\"停止生成\" i]",
+      "button[data-testid*=\"stop\"]"
+    ],
+    "sendButton": [
+      "button[aria-label*=\"Send\" i]",
+      "button[aria-label*=\"发送\" i]",
+      "button[aria-label*=\"Submit\" i]",
+      "button[data-testid*=\"send\"]",
+      "fieldset button[type=\"submit\"]"
+    ]
+  },
+
+  "bannerPatterns": {
+    "hardLimit5h": [
+      "(reached|hit|used up|exhausted).{0,40}(usage|message|chat|limit|quota)",
+      "usage.{0,20}limit.{0,20}reached",
+      "you.ve.{0,10}(reached|used|hit).{0,30}(limit|messages|usage)",
+      "used all your.{0,20}(messages|usage) for this (week|5.hour|session)"
+    ],
+    "softWarn5h": [
+      "approaching.{0,20}(usage|message|5.hour)",
+      "(\\d+)\\s+messages?\\s+(left|remaining)",
+      "剩余\\s*(\\d+)\\s*条"
+    ]
+  },
+
+  "models": {
+    "opus-4-8":  { "id": "claude-opus-4-8",  "displayName": "Opus 4.8",  "contextWindow": 200000, "maxOutputTokens": 8192, "burnRateMultiplier": 5.0 },
+    "opus-4-7":  { "id": "claude-opus-4-7",  "displayName": "Opus 4.7",  "contextWindow": 200000, "maxOutputTokens": 8192, "burnRateMultiplier": 5.0 },
+    "opus-4-6":  { "id": "claude-opus-4-6",  "displayName": "Opus 4.6",  "contextWindow": 200000, "maxOutputTokens": 8192, "burnRateMultiplier": 5.0 },
+    "sonnet-4-7":{ "id": "claude-sonnet-4-7","displayName": "Sonnet 4.7","contextWindow": 200000, "maxOutputTokens": 8192, "burnRateMultiplier": 1.0 },
+    "sonnet-4-6":{ "id": "claude-sonnet-4-6","displayName": "Sonnet 4.6","contextWindow": 200000, "maxOutputTokens": 8192, "burnRateMultiplier": 1.0 },
+    "haiku-4-5": { "id": "claude-haiku-4-5", "displayName": "Haiku 4.5", "contextWindow": 200000, "maxOutputTokens": 8192, "burnRateMultiplier": 0.2 }
+  }
+}
